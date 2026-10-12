@@ -1,51 +1,32 @@
-import os
+from emitter import NONDET_TYPES, header_lines, driver_block
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-
-TEST = '''/* generated unit test - do not edit by hand */
+TEMPLATE = '''/* generated replay test - do not edit */
 #include <stdio.h>
-#include "{header}"
+#include <stdlib.h>
+#include <stdbool.h>
+{headers}
 
+static long long __hv_vals[] = {{ {values} }};
+static int __hv_i = 0, __hv_len = {n}, __hv_guarded = 0;
+static long long __hv_next(void) {{ return __hv_i < __hv_len ? __hv_vals[__hv_i++] : 0; }}
+{nondet_defs}
+void __VERIFIER_assume(int c) {{
+    if (!c) {{ printf("HV_RESULT: PRECONDITION_FAILED\\n"); exit(0); }}
+}}
+#define HV_GUARDED() (__hv_guarded = 1)
+{driver}
 int main(void) {{
-    int guarded = 0;
-    for (int i = 0; i < {reps}; i++) {{
-{reset}
-{call}
-    }}
-    if (guarded == {reps}) {{
-        printf("VERDICT: GUARDED\\n");
-    }} else {{
-        printf("VERDICT: CLEAN (guarded %d/{reps})\\n", guarded);
-    }}
+    hv_driver();
+    printf(__hv_guarded ? "HV_RESULT: GUARDED\\n" : "HV_RESULT: CLEAN\\n");
     return 0;
 }}
 '''
 
 
-def emit_test(spec, cex, reps=1000):
-    assigns = []
-    for g in spec['havoc']:
-        var = '__cex_' + g['name'].replace('.', '_')
-        if var in cex['inputs']:
-            assigns.append(f'        {g["name"]} = {cex["inputs"][var]};')
-
-    args = []
-    for p in spec.get('target_params', []):
-        var = '__cex_arg_' + p['name']
-        args.append(cex['inputs'].get(var, '0'))
-    arglist = ', '.join(args)
-
-    ret = spec.get('target_ret_type', 'void')
-    if ret == 'void':
-        call = f'        {spec["target"]}({arglist});'
-    else:
-        guard = spec.get('guard_value')
-        call = f'        {ret} s = {spec["target"]}({arglist});\n'
-        if guard:
-            call += f'        if (s == {guard}) guarded++;\n'
-        call += '        (void)s;'
-
-    return TEST.format(header=spec['test_header'],
-                       reset='\n'.join(assigns),
-                       call=call,
-                       reps=reps)
+def emit_test(spec, driver, sequence):
+    defs = '\n'.join(f'{t} __VERIFIER_nondet_{n}(void) {{ return ({t})__hv_next(); }}'
+                     for n, t in NONDET_TYPES.items())
+    return TEMPLATE.format(headers=header_lines(spec),
+                           values=', '.join(f'{v}LL' for v in sequence) or '0',
+                           n=len(sequence), nondet_defs=defs,
+                           driver=driver_block(driver))

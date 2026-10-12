@@ -1,0 +1,21 @@
+{
+  "valueToBeAdded": [
+    "r >= -RANGE && r <= RANGE && (value >= 0 ? r >= 0 : 1)"
+  ],
+  "_tried": [
+    {
+      "dir": "forge-example-modified/verification/add/iter-000",
+      "rules": {
+        "valueToBeAdded": "r >= -RANGE && r <= RANGE && (value >= 0 ? r >= 0 : 1)"
+      },
+      "outcome": "REPRODUCED"
+    },
+    {
+      "dir": "forge-example-modified/verification/add/iter-001",
+      "rules": {
+        "valueToBeAdded": "r >= -RANGE && r <= RANGE && (value >= 0 ? r >= 0 : 1)"
+      },
+      "outcome": "REPRODUCED"
+    }
+  ]
+}

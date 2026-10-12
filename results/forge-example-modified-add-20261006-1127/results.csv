@@ -1,0 +1,3 @@
+model,run,seconds,verdict,steps,iterations,rules_checked,refuted,not_refuted,refused_unchecked,rejected_verdict,rejected_edit
+gpt-oss-120b,1,181,REPRODUCED,29,2,3,0,2,0,1,0
+qwen,1,4,NO_VERDICT,0,0,0,0,0,0,0,0

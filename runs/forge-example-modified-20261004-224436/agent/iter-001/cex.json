@@ -1,0 +1,29 @@
+[
+  {
+    "program": "CBMC 5.95.1 (cbmc-5.95.1)"
+  },
+  {
+    "messageText": "CBMC version 5.95.1 (cbmc-5.95.1) 64-bit x86_64 linux",
+    "messageType": "STATUS-MESSAGE"
+  },
+  {
+    "messageText": "Parsing forge-example-modified/verification/agent/iter-001/harness.c",
+    "messageType": "STATUS-MESSAGE"
+  },
+  {
+    "messageText": "cc1: error: agent/specs/counter2_agent.json/forge-example-modified/includes: Not a directory",
+    "messageType": "ERROR"
+  },
+  {
+    "messageText": "cc1: error: agent/specs/counter2_agent.json/forge-example-modified/src/common: Not a directory",
+    "messageType": "ERROR"
+  },
+  {
+    "messageText": "GCC preprocessing failed",
+    "messageType": "ERROR"
+  },
+  {
+    "messageText": "PARSING ERROR",
+    "messageType": "ERROR"
+  }
+]

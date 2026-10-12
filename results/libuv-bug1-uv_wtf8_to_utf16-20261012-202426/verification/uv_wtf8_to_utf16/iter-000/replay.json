@@ -1,0 +1,17 @@
+{
+  "outcome": "REPRODUCED",
+  "per_failure": [
+    {
+      "property": "uv_wtf8_to_utf16.assertion.3",
+      "inputs": [
+        240,
+        144,
+        128,
+        128
+      ],
+      "outcome": "REPRODUCED",
+      "stdout": "",
+      "stderr": "hv_test: /work/libuv-bug1/src/idna.c:408: uv_wtf8_to_utf16: Assertion `w_target_len == 0' failed.\n"
+    }
+  ]
+}

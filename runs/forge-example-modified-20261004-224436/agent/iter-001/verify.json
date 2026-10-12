@@ -1,0 +1,5 @@
+{
+  "outcome": "VERIFIER_ERROR",
+  "rc": 6,
+  "errors": "cc1: error: agent/specs/counter2_agent.json/forge-example-modified/includes: Not a directory\ncc1: error: agent/specs/counter2_agent.json/forge-example-modified/src/common: Not a directory\nGCC preprocessing failed\nPARSING ERROR"
+}

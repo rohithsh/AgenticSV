@@ -1,0 +1,13 @@
+{
+  "target": "uv_wtf8_to_utf16",
+  "target_file": "src/idna.c",
+  "extra_sources": [],
+  "headers": [
+    "include/uv.h"
+  ],
+  "build_flags": "-Iinclude -Isrc",
+  "replay_link": "build/libuv.a -lpthread -ldl -lrt",
+  "driver": "driver.c",
+  "unwind": 6,
+  "mocks": []
+}

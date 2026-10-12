@@ -1,0 +1,11 @@
+{
+  "project": "libuv-bug1",
+  "target": "uv_wtf8_to_utf16",
+  "started": "20261012-202426",
+  "model": "openai/gpt-6-luna",
+  "reasoning": "off",
+  "max_steps": 60,
+  "agent_commit": "34c42204ff82fc1dbc43153675fc6673666369f6",
+  "cbmc": "5.95.1 (cbmc-5.95.1)",
+  "final_step": "cd /work && echo TASK_DONE REPRODUCED \"Real bug: uv_wtf8_to_utf16 mishandles U+10000 and fails its output-length assertion.\""
+}

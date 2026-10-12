@@ -1,0 +1,11 @@
+{
+  "project": "forge-example-modified",
+  "target": "add",
+  "started": "20261012-201429",
+  "model": "openai/gpt-6-luna",
+  "reasoning": "off",
+  "max_steps": 60,
+  "agent_commit": "34c42204ff82fc1dbc43153675fc6673666369f6",
+  "cbmc": "5.95.1 (cbmc-5.95.1)",
+  "final_step": "cd /work && echo TASK_DONE REPRODUCED assertion fails for caller input -32768 with the real RNG implementation"
+}

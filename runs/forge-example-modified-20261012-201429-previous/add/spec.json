@@ -1,0 +1,18 @@
+{
+  "target": "add",
+  "target_file": "src/counter.c",
+  "headers": ["includes/counter.h", "includes/rng.h", "src/common/types.h"],
+  "build_flags": "-I /work/forge-example-modified -I includes/ -I src/common/ -DRANGE=10 -DVAL_POS=1",
+  "replay_link": "src/counter.c src/random/rng.c",
+  "driver": "driver.c",
+  "unwind": 5,
+  "mocks": [
+    {
+      "name": "valueToBeAdded",
+      "ret_type": "short",
+      "params": "short value",
+      "src": "src/random/rng.c",
+      "post": "r >= -RANGE && r <= RANGE && (value >= 0 ? r >= 0 : 1)"
+    }
+  ]
+}

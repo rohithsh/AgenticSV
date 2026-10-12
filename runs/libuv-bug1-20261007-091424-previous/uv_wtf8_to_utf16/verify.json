@@ -1,0 +1,21 @@
+{
+  "outcome": "VIOLATION",
+  "failures": [
+    {
+      "property": "main.unwind.0",
+      "description": "unwinding assertion loop 0",
+      "line": "44",
+      "inputs": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mock_calls": {
+        "inputs": {},
+        "mock_returns": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+[
+  {
+    "step": 0,
+    "cmd": null,
+    "obs": "Error: reply must contain exactly one ```bash block."
+  },
+  {
+    "step": 1,
+    "cmd": "cat /work/forge-example-modified/Makefile",
+    "obs": "exit code: 0\nCC       = clang\nCFLAGS   = -Wall -Wextra -std=c99\nDEFINES  = -DRANGE=10 -DVAL_POS=1\nINCLUDES = -I includes/ -I src/common/\nSOURCES  = src/main.c src/counter.c src/random/rng.c\nOBJECTS  = $(SOURCES:.c=.o)\nTARGET   = counter2\n\nall: $(TARGET)\n$(TARGET): $(OBJECTS)\n\t$(CC) $(CFLAGS) $(OBJECTS) -o $(TARGET)\n%.o: %.c\n\t$(CC) $(CFLAGS) $(DEFINES) $(INCLUDES) -c $< -o $@\nnegative: DEFINES = -DRANGE=10 -DVAL_POS=0\nnegative: clean $(TARGET)\nclean:\n\trm -f $(OBJECTS) $(TARGET)\n.PHONY: all clean negative"
+  },
+  {
+    "step": 2,
+    "cmd": "echo TASK_DONE INFO \"Compiler flags: -DRANGE=10 -DVAL_POS=1 (or -DVAL_POS=0 for negative) and -I includes/ -I src/common/\"",
+    "obs": "exit code: 0\nTASK_DONE INFO Compiler flags: -DRANGE=10 -DVAL_POS=1 (or -DVAL_POS=0 for negative) and -I includes/ -I src/common/\n"
+  }
+]

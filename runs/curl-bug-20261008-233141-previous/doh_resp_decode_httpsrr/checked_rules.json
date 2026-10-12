@@ -1,0 +1,29 @@
+{
+  "_tried": [
+    {
+      "dir": "curl-bug/verification/doh_resp_decode_httpsrr",
+      "rules": {},
+      "outcome": "VERIFIER_ERROR"
+    },
+    {
+      "dir": "curl-bug/verification/doh_resp_decode_httpsrr",
+      "rules": {},
+      "outcome": "VERIFIER_ERROR"
+    },
+    {
+      "dir": "curl-bug/verification/doh_resp_decode_httpsrr",
+      "rules": {},
+      "outcome": "BOUND_TOO_SMALL"
+    },
+    {
+      "dir": "curl-bug/verification/doh_resp_decode_httpsrr",
+      "rules": {},
+      "outcome": "BOUND_TOO_SMALL"
+    },
+    {
+      "dir": "curl-bug/verification/doh_resp_decode_httpsrr",
+      "rules": {},
+      "outcome": "NO_VIOLATION_FOUND"
+    }
+  ]
+}

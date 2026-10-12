@@ -1,0 +1,8 @@
+{
+  "rule": "r >= 0 && r <= RANGE",
+  "outcome": "REFUTED",
+  "evidence": {
+    "value": "-32768",
+    "r": "-10"
+  }
+}

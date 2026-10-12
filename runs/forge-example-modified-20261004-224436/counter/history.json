@@ -1,0 +1,97 @@
+[
+  {
+    "iteration": 0,
+    "outcome": "NOT_REPRODUCED",
+    "installed": null,
+    "proposals": [
+      {
+        "post": "(value != 0) || (r == 0)",
+        "reasoning": "The real function always returns 0 when called with value\u202f=\u202f0, so this condition excludes the spurious 11 return while remaining true for all legitimate executions.",
+        "check": "NOT_REFUTED",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "iteration": 1,
+    "outcome": "NOT_REPRODUCED",
+    "installed": "(value != 0) || (r == 0)",
+    "proposals": [
+      {
+        "post": "((value >= -RANGE && value <= RANGE) ? (r >= -(value < 0 ? -value : value) && r <= (value < 0 ? -value : value)) : 1)",
+        "reasoning": "When the input lies inside the allowed range, the real function never returns a value whose absolute magnitude exceeds that of the input, so any larger return (e.g., 11 for 0 or 1) is impossible.",
+        "check": "NOT_REFUTED",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "outcome": "NOT_REPRODUCED",
+    "installed": "((value >= -RANGE && value <= RANGE) ? (r >= -(value < 0 ? -value : value) && r <= (value < 0 ? -value : value)) : 1)",
+    "proposals": [
+      {
+        "post": "(value >= -RANGE && value <= RANGE) ? (r >= -(value < 0 ? -value : value) && r <= (value < 0 ? -value : value)) : (value < -RANGE ? r == -RANGE : r == RANGE)",
+        "reasoning": "For inputs inside the allowed range the return must lie between -|value| and +|value|, and for inputs outside the range the function can only clamp to exactly -RANGE or +RANGE, which excludes all listed spurious returns.",
+        "check": "REFUTED",
+        "evidence": {
+          "value": "-16384",
+          "r": "10"
+        }
+      },
+      {
+        "post": "(value >= -RANGE && value <= RANGE) ? (r == value || r == -value) : 1",
+        "reasoning": "Within the allowed input range the real function can only return the input unchanged or its negation (due to the optional absolute\u2011value step), so any other return (e.g., 11 or 32707) is impossible.",
+        "check": "NOT_REFUTED",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "iteration": 3,
+    "outcome": "NOT_REPRODUCED",
+    "installed": "(value >= -RANGE && value <= RANGE) ? (r == value || r == -value) : 1",
+    "proposals": [
+      {
+        "post": "(value >= -RANGE && value <= RANGE) ? (r == (value >= 0 ? value : -value)) : 1",
+        "reasoning": "The real function returns the absolute value of the input when it lies within the allowed range, so any other return (e.g., 11 for 0) is impossible.",
+        "check": "NOT_REFUTED",
+        "evidence": null
+      }
+    ]
+  },
+  {
+    "iteration": 4,
+    "outcome": "NOT_REPRODUCED",
+    "installed": "(value >= -RANGE && value <= RANGE) ? (r == (value >= 0 ? value : -value)) : 1",
+    "proposals": [
+      {
+        "post": "(r >= 0 && r <= RANGE) && ( (value >= -RANGE && value <= RANGE) ? (r == (value >= 0 ? value : -value)) : (r == RANGE) )",
+        "reasoning": "All listed spurious returns violate the fact that the real function always returns a non\u2011negative value bounded by RANGE and equal to the absolute input when the input lies inside the range, otherwise exactly RANGE.",
+        "check": "REFUTED",
+        "evidence": {
+          "value": "-32768",
+          "r": "-10"
+        }
+      },
+      {
+        "post": "(value < -RANGE ? r == -RANGE : (value > RANGE ? r == RANGE : (r == value || r == -value)))",
+        "reasoning": "All listed spurious returns violate the fact that for in\u2011range inputs the real function can only return the input itself or its negation (abs when VAL_POS is defined), and for out\u2011of\u2011range inputs it must clamp to \u00b1RANGE.",
+        "check": "REFUTED",
+        "evidence": {
+          "value": "-11",
+          "r": "10"
+        }
+      },
+      {
+        "post": "(value < -RANGE ? r == -RANGE : (value > RANGE ? r == RANGE : (value == -RANGE ? (r == -RANGE || r == RANGE) : (r == value || r == (value >= 0 ? value : -value)))))",
+        "reasoning": "Excludes impossible returns while allowing both the absolute\u2011value and unchanged behaviours and handling the overflow edge case for -RANGE.",
+        "check": "REFUTED",
+        "evidence": {
+          "value": "-16384",
+          "r": "10"
+        }
+      }
+    ]
+  }
+]

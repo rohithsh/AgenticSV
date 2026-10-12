@@ -1,0 +1,14 @@
+{
+  "_tried": [
+    {
+      "dir": "libuv-fixed/verification/uv_wtf8_to_utf16",
+      "rules": {},
+      "outcome": "VERIFIER_ERROR"
+    },
+    {
+      "dir": "libuv-fixed/verification/uv_wtf8_to_utf16",
+      "rules": {},
+      "outcome": "VERIFIER_ERROR"
+    }
+  ]
+}

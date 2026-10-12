@@ -9,24 +9,29 @@ HOST_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONT_ROOT = '/work'
 
 
-def run_test(test_host, spec, timeout=60):
-    """Compile and run the unit test against the real program."""
-    test = to_container(test_host)
-    binary = '/tmp/cex_test'
-    compile_cmd = (f'clang -std=c99 -g {spec["build_flags"]} '
-                   f'{test} {spec["test_sources"]} -o {binary}')
-    rc, out, err = run(compile_cmd, timeout=timeout)
+def run_test(test_rel, spec, description, timeout=60):
+    """Compile the replay test against the real program and classify the result."""
+    binary = '/tmp/hv_test'
+    rc, out, err = run(f'clang -std=gnu99 -g -w {spec["build_flags"]} '
+                       f'{test_rel} {spec["replay_link"]} -o {binary}', timeout=timeout)
     if rc != 0:
-        return {'outcome': 'COMPILE_ERROR', 'rc': rc, 'stderr': err}
-
+        return {'outcome': 'COMPILE_ERROR', 'stderr': err[-1500:]}
     rc, out, err = run(binary, timeout=timeout)
+    expected = description.replace('assertion ', '', 1).strip()
     if rc == 124:
-        return {'outcome': 'TIMEOUT', 'rc': rc}
-    if rc != 0:
-        return {'outcome': 'REPRODUCED', 'rc': rc, 'stdout': out, 'stderr': err}
-    if 'VERDICT: GUARDED' in out:
-        return {'outcome': 'GUARDED', 'rc': rc, 'stdout': out}
-    return {'outcome': 'NOT_REPRODUCED', 'rc': rc, 'stdout': out}
+        outcome = 'TIMEOUT'
+    elif rc != 0:
+        if 'Assertion' in err and (not expected or expected in err):
+            outcome = 'REPRODUCED'
+        else:
+            outcome = 'OTHER_FAILURE'
+    elif 'PRECONDITION_FAILED' in out:
+        outcome = 'PRECONDITION_FAILED'
+    elif 'GUARDED' in out:
+        outcome = 'GUARDED'
+    else:
+        outcome = 'NOT_REPRODUCED'
+    return {'outcome': outcome, 'stdout': out[-1000:], 'stderr': err[-1000:]}
 
 def to_container(host_path):
     """forge-example/verification/x.c  ->  verification/x.c (relative to /work)"""
@@ -36,7 +41,7 @@ def to_container(host_path):
 def verify(harness_host, cex_host, build_flags, unwind=5, timeout=300):
     harness = to_container(harness_host)
     cex = to_container(cex_host)
-    cmd = (f'cbmc {harness} {build_flags} '
+    cmd = (f'timeout {timeout} cbmc {harness} {build_flags} '
            f'--unwind {unwind} --unwinding-assertions '
            f'--trace --json-ui > {cex}')
     rc, out, err = run(cmd, timeout=timeout)

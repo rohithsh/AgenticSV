@@ -1,5 +1,9 @@
 import json, sys
 
+def to_int(binary):
+    """Two's-complement bit string -> signed int."""
+    v = int(binary, 2)
+    return v - (1 << len(binary)) if binary[0] == '1' else v
 
 def parse(path):
     """Read CBMC --json-ui output; return status and all failing properties."""
@@ -11,18 +15,20 @@ def parse(path):
     for prop in result:
         if prop['status'] != 'FAILURE':
             continue
-        values = {}
+        values, seq = {}, {}
         for step in prop.get('trace', []):
             if step.get('stepType') != 'assignment':
                 continue
-            data = step.get('value', {}).get('data')
-            if data is None:
-                continue                 # struct-level assignment, no scalar
-            values[step['lhs']] = data   # last write wins
+            lhs, val = step.get('lhs', ''), step.get('value', {})
+            if lhs.startswith('__hv_seq[') and 'binary' in val:
+                seq[int(lhs[len('__hv_seq['):].rstrip(']').rstrip('l'))] = to_int(val['binary'])
+            if val.get('data') is not None:
+                values[lhs] = val['data']
         failures.append({
             'property': prop['property'],
             'description': prop['description'],
             'location': prop.get('sourceLocation', {}),
+            'sequence': [seq[i] for i in sorted(seq)],
             'values': values,
         })
     return {'status': status, 'failures': failures}

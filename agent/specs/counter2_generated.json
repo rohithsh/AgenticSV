@@ -13,7 +13,8 @@
       "name": "valueToBeAdded",
       "ret_type": "short",
       "params": "short value",
-      "post": null
+     "post": null,
+     "src": "forge-example-modified/src/random/rng.c"
     }
   ],
   "havoc": [
@@ -26,6 +27,7 @@
       "type": "short"
     }
   ],
+
   "target_src": "../../src/counter.c",
   "out": "forge-example-modified/verification/counter/harness.c",
   "build_flags": "-I forge-example-modified/includes -I forge-example-modified/src/common -DRANGE=10 -DVAL_POS=1",

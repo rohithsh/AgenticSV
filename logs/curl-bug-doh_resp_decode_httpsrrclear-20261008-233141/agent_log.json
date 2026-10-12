@@ -1,0 +1,7 @@
+[
+  {
+    "step": 0,
+    "cmd": "python3 agent/hv.py help",
+    "obs": "exit code: 0\nTools (python3 agent/hv.py ...):\n  schema                         show the spec and driver format (read this first)\n  run   SPEC DIR                 build harness, run CBMC, replay every violation on the real program\n  check SPEC MOCK \"RULE\" DIR     test a mock rule against the real callee\n  test  SPEC DIR v1 v2 ...       run the real program with your own input values, in driver order\n                                 (optional: --expect \"<assertion text>\")\n\nNEXT: explore the project, run `schema`, then write driver.c and spec.json in\n<project>/verification/<target>/.\n"
+  }
+]

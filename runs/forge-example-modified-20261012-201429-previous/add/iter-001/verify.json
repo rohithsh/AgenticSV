@@ -1,0 +1,22 @@
+{
+  "outcome": "VIOLATION",
+  "failures": [
+    {
+      "property": "add.assertion.2",
+      "description": "assertion 0 <= diff && diff <= RANGE",
+      "line": "30",
+      "inputs": [
+        -32768
+      ],
+      "mock_calls": {
+        "inputs": {
+          "__cex_mockin_valueToBeAdded_value": "-32768"
+        },
+        "mock_returns": {
+          "return_value_valueToBeAdded": "-3"
+        }
+      }
+    }
+  ],
+  "no_body": []
+}

@@ -1,0 +1,10 @@
+{
+  "target": "doh_resp_decode_httpsrr",
+  "target_file": "lib/vdns/doh.c",
+  "headers": ["lib/vdns/doh.h", "lib/vdns/httpsrr.h", "lib/urldata.h"],
+  "build_flags": "-Ilib -Ilib/curlx -Iinclude -Ibuild/lib -DHAVE_CONFIG_H -DUSE_HTTPSRR -DCURLDEBUGBUILD",
+  "replay_link": "build/lib/libcurl-d.a -lpthread",
+  "driver": "driver.c",
+  "unwind": 20,
+  "mocks": []
+}

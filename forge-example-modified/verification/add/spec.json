@@ -1,0 +1,11 @@
+{
+  "target": "add",
+  "target_file": "src/counter.c",
+  "extra_sources": ["src/random/rng.c"],
+  "headers": ["includes/counter.h", "includes/rng.h"],
+  "build_flags": "-Iincludes -Isrc/common -DRANGE=10 -DVAL_POS=1",
+  "replay_link": "src/counter.c src/random/rng.c",
+  "driver": "driver.c",
+  "unwind": 15,
+  "mocks": []
+}

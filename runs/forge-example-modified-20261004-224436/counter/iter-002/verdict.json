@@ -1,0 +1,71 @@
+{
+  "iteration": 2,
+  "outcome": "NOT_REPRODUCED",
+  "property": "add.assertion.2",
+  "description": "assertion 0 <= diff && diff <= RANGE",
+  "cex": {
+    "inputs": {
+      "__cex_global_counter_noi": "16384",
+      "__cex_global_counter_cv": "-23",
+      "__cex_arg_some_value": "-16384",
+      "__cex_mockin_valueToBeAdded_value": "-16384"
+    },
+    "mock_returns": {
+      "return_value_valueToBeAdded": "32707"
+    }
+  },
+  "contracts": {
+    "valueToBeAdded": "((value >= -RANGE && value <= RANGE) ? (r >= -(value < 0 ? -value : value) && r <= (value < 0 ? -value : value)) : 1)"
+  },
+  "test_stdout": "VERDICT: CLEAN (guarded 0/1000)\n",
+  "contract_history": [
+    {
+      "iteration": 0,
+      "outcome": "NOT_REPRODUCED",
+      "installed": null,
+      "proposals": [
+        {
+          "post": "(value != 0) || (r == 0)",
+          "reasoning": "The real function always returns 0 when called with value\u202f=\u202f0, so this condition excludes the spurious 11 return while remaining true for all legitimate executions.",
+          "check": "NOT_REFUTED",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "iteration": 1,
+      "outcome": "NOT_REPRODUCED",
+      "installed": "(value != 0) || (r == 0)",
+      "proposals": [
+        {
+          "post": "((value >= -RANGE && value <= RANGE) ? (r >= -(value < 0 ? -value : value) && r <= (value < 0 ? -value : value)) : 1)",
+          "reasoning": "When the input lies inside the allowed range, the real function never returns a value whose absolute magnitude exceeds that of the input, so any larger return (e.g., 11 for 0 or 1) is impossible.",
+          "check": "NOT_REFUTED",
+          "evidence": null
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "outcome": "NOT_REPRODUCED",
+      "installed": "((value >= -RANGE && value <= RANGE) ? (r >= -(value < 0 ? -value : value) && r <= (value < 0 ? -value : value)) : 1)",
+      "proposals": [
+        {
+          "post": "(value >= -RANGE && value <= RANGE) ? (r >= -(value < 0 ? -value : value) && r <= (value < 0 ? -value : value)) : (value < -RANGE ? r == -RANGE : r == RANGE)",
+          "reasoning": "For inputs inside the allowed range the return must lie between -|value| and +|value|, and for inputs outside the range the function can only clamp to exactly -RANGE or +RANGE, which excludes all listed spurious returns.",
+          "check": "REFUTED",
+          "evidence": {
+            "value": "-16384",
+            "r": "10"
+          }
+        },
+        {
+          "post": "(value >= -RANGE && value <= RANGE) ? (r == value || r == -value) : 1",
+          "reasoning": "Within the allowed input range the real function can only return the input unchanged or its negation (due to the optional absolute\u2011value step), so any other return (e.g., 11 or 32707) is impossible.",
+          "check": "NOT_REFUTED",
+          "evidence": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "outcome": "VERIFIER_ERROR",
+  "rc": 6,
+  "errors": "function symbol 'readdir64' redefined with a different type:\nOriginal: struct dirent * (DIR *)\n     New: struct dirent64 * (DIR *)\nCONVERSION ERROR"
+}

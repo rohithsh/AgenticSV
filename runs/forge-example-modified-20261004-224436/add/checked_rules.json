@@ -1,0 +1,6 @@
+{
+  "valueToBeAdded": [
+    "r >= -RANGE && r <= RANGE",
+    "r == -RANGE || (r >= 0 && r <= RANGE)"
+  ]
+}

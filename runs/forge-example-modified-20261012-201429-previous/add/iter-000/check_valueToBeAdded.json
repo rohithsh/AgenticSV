@@ -1,0 +1,5 @@
+{
+  "rule": "r >= -RANGE && r <= RANGE && (value >= 0 ? r >= 0 : 1)",
+  "outcome": "NOT_REFUTED",
+  "evidence": null
+}

@@ -1,0 +1,21 @@
+{
+  "outcome": "VIOLATION",
+  "failures": [
+    {
+      "property": "uv_wtf8_to_utf16.assertion.3",
+      "description": "assertion w_target_len == 0",
+      "line": "408",
+      "inputs": [
+        240,
+        144,
+        128,
+        128
+      ],
+      "mock_calls": {
+        "inputs": {},
+        "mock_returns": {}
+      }
+    }
+  ],
+  "no_body": []
+}

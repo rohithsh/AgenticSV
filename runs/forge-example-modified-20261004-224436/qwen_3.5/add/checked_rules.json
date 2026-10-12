@@ -1,0 +1,12 @@
+{
+  "valueToBeAdded": [
+    "r >= -RANGE && r <= RANGE",
+    "r >= 0 || r == -RANGE",
+    "r >= 0 && r <= RANGE || r == -RANGE",
+    "r >= -RANGE && r <= RANGE",
+    "r == -RANGE || (r >= 0 && r <= RANGE)",
+    "r >= 0 && r <= RANGE || r == -RANGE",
+    "r >= -RANGE && r <= RANGE",
+    "(value == -32768 && r == -RANGE) || (r >= 0 && r <= RANGE)"
+  ]
+}

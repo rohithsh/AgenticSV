@@ -1,0 +1,14 @@
+{
+  "_tried": [
+    {
+      "dir": "libuv-bug1/verification/uv_wtf8_to_utf16/iter-000",
+      "rules": {},
+      "outcome": "VERIFIER_ERROR"
+    },
+    {
+      "dir": "libuv-bug1/verification/uv_wtf8_to_utf16/iter-000",
+      "rules": {},
+      "outcome": "REPRODUCED"
+    }
+  ]
+}

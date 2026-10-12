@@ -1,0 +1,9 @@
+{
+  "_tried": [
+    {
+      "dir": "forge-example-modified/verification/add/iter-000",
+      "rules": {},
+      "outcome": "REPRODUCED"
+    }
+  ]
+}

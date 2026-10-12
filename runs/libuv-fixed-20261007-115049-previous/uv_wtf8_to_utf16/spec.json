@@ -1,0 +1,10 @@
+{
+  "target": "uv_wtf8_to_utf16",
+  "target_file": "src/idna.c",
+  "headers": ["include/uv.h"],
+  "build_flags": "-Iinclude -Isrc -D_GNU_SOURCE -D_POSIX_C_SOURCE=200112 -D_FILE_OFFSET_BITS=64",
+  "replay_link": "build/CMakeFiles/uv_a.dir/src/idna.c.o",
+  "driver": "driver.c",
+  "unwind": 18,
+  "mocks": []
+}
