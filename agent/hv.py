@@ -434,7 +434,9 @@ def cmd_export(a):
     src = os.path.join(d, 'harness_sv.c')
     out = os.path.join(d, 'harness.i')
     open(src, 'w').write(emit_svcomp(s, read_driver(a)))
-    rc, o, e = run(f'gcc -E -P {spec["build_flags"]} '
+    FLOAT_FIX = ('-D_Float128="long double" -D_Float64x="long double" '
+                 '-D_Float64=double -D_Float32x=double -D_Float32=float -D_Float16=float')
+    rc, o, e = run(f'gcc -E -P {FLOAT_FIX} {spec["build_flags"]} '
                    f'{os.path.relpath(src, ROOT)} -o {os.path.relpath(out, ROOT)}')
     if rc != 0:
         print(f'PREPROCESSING ERROR:\n{e[-1500:]}')
@@ -449,6 +451,10 @@ def cmd_export(a):
     open(os.path.join(d, 'harness.yml'), 'w').write(yml)
     print(f'SV-COMP task written to {os.path.relpath(d, ROOT)}: '
           'harness.i, harness.yml, unreach-call.prp')
+
+    klee_out = os.path.join(d, 'harness_klee.i')
+    run(f'clang -E -P -DHV_KLEE {spec["build_flags"]} '
+        f'{os.path.relpath(src, ROOT)} -o {os.path.relpath(klee_out, ROOT)}')
 
 def cmd_test(a):
     """Run the real program with an input sequence chosen by the agent."""

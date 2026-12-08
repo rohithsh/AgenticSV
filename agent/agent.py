@@ -37,6 +37,8 @@ If one fails on the real program, that is a real bug.
 Never edit the project's source files. Only write files under
 <project>/verification/.
 
+Check the build flags before running CBMC.
+
 When finished run: echo TASK_DONE <verdict> <one-line summary>
 """
 

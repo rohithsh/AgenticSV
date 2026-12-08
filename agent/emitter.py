@@ -96,21 +96,28 @@ def emit_harness(spec, driver):
               '    return 0;\n}\n')
 
 SV_PREAMBLE = '''
-/* ---- generated: SV-COMP interface ---- */
+/* ---- generated: verifier interface ---- */
 extern void abort(void);
+#ifdef HV_KLEE
+void klee_silent_exit(int);
+void klee_report_error(const char *f, int l, const char *msg, const char *suffix);
+void reach_error(void) { klee_report_error(__FILE__, __LINE__, "reach_error", "assert"); }
+void __VERIFIER_assume(int c) { if (!c) klee_silent_exit(0); }
+#else
 void reach_error(void) {}
+void __VERIFIER_assume(int c) { if (!c) abort(); }
+#endif
 /* every failing assert() in the project becomes a call to reach_error() */
 void __assert_fail(const char *a, const char *f, unsigned int l, const char *fn) {
     reach_error(); abort();
 }
-void __VERIFIER_assume(int c) { if (!c) abort(); }
 #define HV_GUARDED() ((void)0)
 '''
 
 
 def emit_mock_sv(m):
     n = raw_name(m['ret_type'])
-    cond = f'    if (!({m["post"]})) abort();\n' if m.get('post') else ''
+    cond = f'    __VERIFIER_assume({m["post"]});\n' if m.get('post') else ''
     return (f'\n{m["ret_type"]} {m["name"]}({m.get("params", "void")}) {{\n'
             f'    {m["ret_type"]} r = __VERIFIER_nondet_{n}();\n'
             f'{cond}'
